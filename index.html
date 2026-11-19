@@ -345,7 +345,7 @@
   .cost-table tr.sub td:first-child { padding-left: 22px; color: var(--ink-soft); font-weight: 600; }
   .rate-table { min-width: 0; }
   .rate-table td, .rate-table th { white-space: normal; text-align: center; }
-  .rate-table td:first-child { color: var(--ink); text-align: left; }
+  .rate-table td:first-child { color: var(--ink); text-align: left; min-width: 96px; } /* 'SEC fee (Section 31)' 같은 항목명이 77px로 눌려 3줄이 되지 않게 */
   .rate-table th:first-child { text-align: left; }
   .freq-table { min-width: 0; }
   .freq-table td, .freq-table th { white-space: normal; }
@@ -382,7 +382,8 @@
     .grid-2.tight .label { font-size: 11.5px; letter-spacing: 0; }
   }
   .scroll-hint { display: none; margin: 12px 0 -8px; text-align: center; font-size: 12px; font-weight: 700; color: var(--ink-mute); }
-  @media (max-width: 870px) { .scroll-hint { display: block; } }
+  @media (max-width: 696px), (min-width: 769px) and (max-width: 864px) { .scroll-hint.sh-864 { display: block; } }
+  @media print { .scroll-hint { display: none !important; } }
 </style>
 </head>
 <body>
@@ -703,7 +704,7 @@
       <button type="button" class="dl-btn" id="dl-xlsx" data-member-click="엑셀 내려받기">엑셀(.xlsx) 내려받기</button>
       <span class="dl-note" id="dl-note">엑셀에는 비용 내역·수수료율 비교·연간 횟수별 비용 표가 함께 들어갑니다 (원 단위 숫자)</span>
     </div>
-    <p class="scroll-hint" aria-hidden="true">← 옆으로 밀어 보세요 →</p>
+    <p class="scroll-hint sh-864" aria-hidden="true">← 옆으로 밀어 보세요 →</p>
     <div class="table-wrap">
       <table class="data-table">
         <thead id="cmp-head"></thead>
